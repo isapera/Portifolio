@@ -102,32 +102,41 @@ window.addEventListener("scroll", () => {
     ultimaPosicaoScrollY = posicaoScrollAtualY;
 });
 
-let ultimoGlitter = 0;
-const coresGlitter = ["#e06fa4", "#ff9ec9", "#ffd1e6", "#ffffff", "#ffe599"];
-const simbolosGlitter = ["✦", "✧", "•", "⋆", "✨"];
+let mouseX = null;
+let mouseY = null;
+let ultimoGlitterMovimento = 0;
+const simbolosGlitter = ["✦", "✧", "•", "⋆"];
 
 document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
     const agora = Date.now();
-    if (agora - ultimoGlitter < 25) return;
-    ultimoGlitter = agora;
-    criarParticulaGlitter(e.clientX, e.clientY);
+    if (agora - ultimoGlitterMovimento < 35) return;
+    ultimoGlitterMovimento = agora;
+    criarParticulaGlitter(mouseX, mouseY);
 });
 
+setInterval(() => {
+    if (mouseX === null || mouseY === null) return;
+    criarParticulaGlitter(mouseX, mouseY);
+}, 140);
+
 function criarParticulaGlitter(x, y) {
+    const corRosa = getComputedStyle(document.body).getPropertyValue("--rosa").trim() || "#E06FA4";
     const brilho = document.createElement("span");
     brilho.classList.add("particula-glitter");
     brilho.textContent = simbolosGlitter[Math.floor(Math.random() * simbolosGlitter.length)];
-    const cor = coresGlitter[Math.floor(Math.random() * coresGlitter.length)];
     const tamanho = Math.random() * 10 + 8;
-    const offsetX = (Math.random() - 0.5) * 16;
-    const offsetY = (Math.random() - 0.5) * 16;
+    const offsetX = (Math.random() - 0.5) * 18;
+    const offsetY = (Math.random() - 0.5) * 18;
     const driftX = (Math.random() - 0.5) * 30;
 
     brilho.style.left = `${x + offsetX}px`;
     brilho.style.top = `${y + offsetY}px`;
     brilho.style.fontSize = `${tamanho}px`;
-    brilho.style.color = cor;
-    brilho.style.textShadow = `0 0 6px ${cor}`;
+    brilho.style.color = corRosa;
+    brilho.style.textShadow = `0 0 6px ${corRosa}`;
     brilho.style.setProperty("--drift-x", `${driftX}px`);
 
     document.body.appendChild(brilho);
