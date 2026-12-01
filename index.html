@@ -1,1 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Isabela Pereira - Desenvolvedora em Formação">
+    <title>Isabela Pereira | Portfólio</title>
+    <link rel="icon" type="image/x-icon" href="imagens/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho" id="cabecalho">
+        <a href="#inicio" class="logo">
+            <img src="imagens/2anima.PNG" alt="Foto de Isabela" class="avatar-cabecalho">
+            <span class="tag-codigo">&lt;</span>
+            <span class="nome-logo">Isabela</span>
+            <span class="tag-codigo">/&gt;</span>
+        </a>
+
+        <div class="acoes-cabecalho">
+            <button class="alternar-tema" id="alternarTema" aria-label="Alternar Tema">
+                <span class="icone-alternar-tema">⏾</span>
+            </button>
+
+            <nav class="navegacao" id="navegacao">
+                <a href="#inicio">~/sobre</a>
+                <a href="#projetos">~/projetos</a>
+                <a href="#habilidades">~/habilidades</a>
+                <a href="#contato">~/contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <button class="botao-menu" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false"></button>
+
+    <div class="menu-flutuante" id="menuFlutuante">
+        <div class="usuario-info-flutuante">
+            <img src="imagens/2anima.PNG" alt="Foto de Isabela" class="avatar-flutuante">
+            <span>Isabela Pereira</span>
+        </div>
+        <button class="alternar-tema-flutuante" id="alternarTemaFlutuante">
+            <span class="icone-alternar-tema">⏾</span>
+            <span class="texto-alternar-tema">Modo Claro</span>
+        </button>
+        <a href="#inicio">~/sobre</a>
+        <a href="#projetos">~/projetos</a>
+        <a href="#habilidades">~/habilidades</a>
+        <a href="#contato">~/contato</a>
+    </div>
+
+    <main>
+        <section class="hero-terminal" id="inicio">
+            <div class="janela-terminal">
+                <div class="barra-terminal">
+                    <div class="pontos-terminal">
+                        <span class="ponto vermelho"></span>
+                        <span class="ponto amarelo"></span>
+                        <span class="ponto verde"></span>
+                    </div>
+                    <span class="titulo-terminal">Sobre</span>
+                </div>
+                <div class="corpo-terminal">
+                    <p class="linha-codigo"><span class="palavra-chave">const</span> <span class="variavel">desenvolvedora</span> = {</p>
+                    <p class="linha-codigo recuo"><span class="propriedade">nome</span>: <span class="texto-codigo">'Isabela Pereira'</span>,</p>
+                    <p class="linha-codigo recuo"><span class="propriedade">cargo</span>: <span class="texto-codigo">'Desenvolvedora em Formação'</span>,</p>
+                    <p class="linha-codigo recuo"><span class="propriedade">formacao</span>: [<span class="texto-codigo">'Cursando: Sistemas para Internet 2/5'</span>, <span class="texto-codigo">'Formada em: Análise e Desenvolvimento de Sistemas'</span>],</p>
+                    <p class="linha-codigo recuo"><span class="propriedade">interesses</span>: [<span class="texto-codigo">'Desenvolvimento Web'</span>, <span class="texto-codigo">'Arquitetura de Dados'</span>, <span class="texto-codigo">'Machine Learning'</span>, <span class="texto-codigo">'Código Limpo'</span>]</p>
+                    <p class="linha-codigo">};</p>
+                    <br>
+                    <div class="acoes-hero">
+                        <a href="#projetos" class="botao-codigo">&gt; executar.projetos()</a>
+                        <a href="#contato" class="botao-codigo alternativo">&gt; enviar.mensagem()</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projetos secao" id="projetos">
+            <div class="titulo-secao">
+                <h2><span class="rosa">#</span> Projetos</h2>
+            </div>
+
+            <div class="conteiner-carrossel">
+                <button class="botao-carrossel botao-anterior" id="projetoAnterior" aria-label="Projeto anterior">❮</button>
+
+                <div class="carrossel-dev" id="carrosselDev">
+                    <article class="cartao-dev">
+                        <a href="https://github.com/isapera/Portifolio/tree/main/projetos/projeto00" class="caixa-previsualizacao">
+                            <iframe src="projetos/projeto00/templates/index.html" title="Projeto 00" scrolling="no"></iframe>
+                        </a>
+                        <div class="conteudo-cartao">
+                            <h3>EM BREVE</h3>
+                            <p>EM BREVE</p>
+                            <div class="etiquetas">
+                                <span>EM BREVE</span>
+                            </div>
+                            <a href="https://github.com/isapera/Portifolio/tree/main/projetos/projeto00" class="botao-link">Executar Projeto ⮞</a>
+                        </div>
+                    </article>
+
+                    <article class="cartao-dev">
+                        <a href="projetos/projeto01/index.html" class="caixa-previsualizacao">
+                            <iframe src="projetos/projeto01/index.html" title="Projeto 01" scrolling="no"></iframe>
+                        </a>
+                        <div class="conteudo-cartao">
+                            <h3>EM BREVE</h3>
+                            <p>EM BREVE</p>
+                            <div class="etiquetas">
+                                <span>EM BREVE</span>
+                            </div>
+                            <a href="projetos/projeto01/index.html" class="botao-link">Executar Projeto ⮞</a>
+                        </div>
+                    </article>
+
+                    <article class="cartao-dev">
+                        <a href="projetos/projeto02/login.html" class="caixa-previsualizacao">
+                            <iframe src="projetos/projeto02/login.html" title="Projeto 02" scrolling="no"></iframe>
+                        </a>
+                        <div class="conteudo-cartao">
+                            <h3>EM BREVE</h3>
+                            <p>EM BREVE</p>
+                            <div class="etiquetas">
+                                <span>EM BREVE</span>
+                            </div>
+                            <a href="projetos/projeto02/login.html" class="botao-link">Executar Projeto ⮞</a>
+                        </div>
+                    </article>
+
+                    <article class="cartao-dev">
+                        <a href="projetos/projeto03/index.html" class="caixa-previsualizacao">
+                            <iframe src="projetos/projeto03/index.html" title="Projeto 03" scrolling="no"></iframe>
+                        </a>
+                        <div class="conteudo-cartao">
+                            <h3>EM BREVE</h3>
+                            <p>EM BREVE</p>
+                            <div class="etiquetas">
+                                <span>EM BREVE</span>
+                            </div>
+                            <a href="projetos/projeto03/index.html" class="botao-link">Executar Projeto ⮞</a>
+                        </div>
+                    </article>
+
+                    <article class="cartao-dev">
+                        <a href="projetos/projeto04/index.html" class="caixa-previsualizacao">
+                            <iframe src="projetos/projeto04/index.html" title="Projeto 04" scrolling="no"></iframe>
+                        </a>
+                        <div class="conteudo-cartao">
+                            <h3>EM BREVE</h3>
+                            <p>EM BREVE</p>
+                            <div class="etiquetas">
+                                <span>EM BREVE</span>
+                            </div>
+                            <a href="projetos/projeto04/index.html" class="botao-link">Executar Projeto ⮞</a>
+                        </div>
+                    </article>
+
+                    <article class="cartao-dev">
+                        <a href="projetos/projeto05/index.html" class="caixa-previsualizacao">
+                            <iframe src="projetos/projeto05/index.html" title="Projeto 05" scrolling="no"></iframe>
+                        </a>
+                        <div class="conteudo-cartao">
+                            <h3>EM BREVE</h3>
+                            <p>EM BREVE</p>
+                            <div class="etiquetas">
+                                <span>EM BREVE</span>
+                            </div>
+                            <a href="projetos/projeto05/index.html" class="botao-link">Executar Projeto ⮞</a>
+                        </div>
+                    </article>
+
+                    <article class="cartao-dev">
+                        <a href="projetos/projeto06/index.html" class="caixa-previsualizacao">
+                            <iframe src="projetos/projeto06/index.html" title="Projeto 06" scrolling="no"></iframe>
+                        </a>
+                        <div class="conteudo-cartao">
+                            <h3>EM BREVE</h3>
+                            <p>EM BREVE</p>
+                            <div class="etiquetas">
+                                <span>EM BREVE</span>
+                            </div>
+                            <a href="projetos/projeto06/index.html" class="botao-link">Executar Projeto ⮞</a>
+                        </div>
+                    </article>
+                </div>
+
+                <button class="botao-carrossel botao-proximo" id="proximoProjeto" aria-label="Próximo projeto">❯</button>
+            </div>
+        </section>
+
+        <section class="habilidades secao" id="habilidades">
+            <div class="titulo-secao">
+                <h2><span class="rosa">#</span> Habilidades</h2>
+            </div>
+
+            <div class="grade-tecnologias">
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/html5" alt="HTML5" class="icone-tecnologia">
+                    <div>
+                        <code>HTML5</code>
+                        <p>Estrutura semântica</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/css" alt="CSS3" class="icone-tecnologia">
+                    <div>
+                        <code>CSS3</code>
+                        <p>Layouts & Animações</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/javascript" alt="JavaScript" class="icone-tecnologia">
+                    <div>
+                        <code>JavaScript</code>
+                        <p>ES6+ & Interatividade</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/python" alt="Python" class="icone-tecnologia">
+                    <div>
+                        <code>Python</code>
+                        <p>Backend & Lógica</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/nodedotjs" alt="Node.js" class="icone-tecnologia">
+                    <div>
+                        <code>Node.js</code>
+                        <p>Servidor & Execução</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/mysql" alt="MySQL" class="icone-tecnologia">
+                    <div>
+                        <code>MySQL</code>
+                        <p>Banco Relacional</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/git" alt="Git" class="icone-tecnologia">
+                    <div>
+                        <code>Git</code>
+                        <p>Versionamento</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/github" alt="GitHub" class="icone-tecnologia">
+                    <div>
+                        <code>GitHub</code>
+                        <p>Repositórios & Colaboração</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/netlify" alt="Netlify" class="icone-tecnologia">
+                    <div>
+                        <code>Netlify</code>
+                        <p>Deploy & Hospedagem</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/figma" alt="Figma" class="icone-tecnologia">
+                    <div>
+                        <code>Figma</code>
+                        <p>Prototipagem & UI</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/googlegemini" alt="IA" class="icone-tecnologia">
+                    <div>
+                        <code>IA</code>
+                        <p>Inteligência Artificial</p>
+                    </div>
+                </div>
+                <div class="caixa-tecnologia">
+                    <img src="https://cdn.simpleicons.org/visualstudiocode" alt="VS Code" class="icone-tecnologia">
+                    <div>
+                        <code>VS Code</code>
+                        <p>Editor de Código</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contato secao" id="contato">
+            <div class="janela-terminal pequena">
+                <div class="barra-terminal">
+                    <span class="titulo-terminal">Contato</span>
+                </div>
+                <div class="corpo-terminal texto-centralizado">
+                    <h2>&gt; Inicializar Contato</h2>
+                    <p>Fique à vontade para me enviar uma mensagem em qualquer uma das plataformas:</p>
+                    <div class="linha-links">
+                        <a href="mailto:isa_bela.pereira100@hotmail.com" class="link-terminal">E-mail</a>
+                        <a href="https://github.com/isapera" target="_blank" class="link-terminal">GitHub</a>
+                        <a href="https://www.linkedin.com/in/isapera" target="_blank" class="link-terminal">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>© <span id="anoAtual"></span> isapera</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
 
