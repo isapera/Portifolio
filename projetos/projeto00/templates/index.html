@@ -25,7 +25,7 @@
       --border: #501d3b;
       --table-bg: #2d1524;
     }
-    
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; transition: background 0.2s, color 0.2s; }
     body { background-color: var(--bg); color: var(--text); padding: 2rem 1rem; display: flex; justify-content: center; }
     .container { max-width: 1000px; width: 100%; display: flex; flex-direction: column; gap: 2rem; }
@@ -130,7 +130,65 @@
           </tr>
         </thead>
         <tbody>
-
+          {% if gatos %}
+            {% for gato in gatos %}
+            <tr>
+              <td><span class="clickable" onclick="toggleHistory('{{ gato.id }}')" title="Clique para ver o histórico">{{ gato.nome }} 📊</span></td>
+              <td><strong>{{ gato.peso }} kg</strong></td>
+              <td>{{ gato.raca }}</td>
+              <td><span class="badge badge-age">{{ gato.faixa_etaria }}</span></td>
+              <td><span class="badge {{ gato.classe }}">{{ gato.status }}</span></td>
+              <td style="font-size: 0.8rem; color: var(--muted);">{{ gato.data }}</td>
+              <td>
+                <div class="actions">
+                  <button class="btn-sm btn-edit" onclick="toggleEdit('{{ gato.id }}')">Editar</button>
+                  <form action="/deletar/{{ gato.id }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn-sm btn-delete">Excluir</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            <tr id="history-row-{{ gato.id }}" style="display: none;">
+              <td colspan="7">
+                <div class="history-box">
+                  <strong>Histórico de Atualizações de {{ gato.nome }}:</strong>
+                  <ul style="margin-top: 0.5rem; padding-left: 1.2rem; font-size: 0.85rem;">
+                    {% for h in gato.historico %}
+                    <li>{{ h.data }} — Peso: <strong>{{ h.peso }} kg</strong> | Idade: <strong>{{ h.idade }} ano(s) ({{ h.faixa }})</strong> | Status: <span class="badge {{ h.classe }}">{{ h.status }}</span></li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr id="edit-row-{{ gato.id }}" style="display: none;">
+              <td colspan="7" style="padding: 1rem;">
+                <form action="/editar/{{ gato.id }}" method="POST">
+                  <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" name="nome" value="{{ gato.nome }}" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Peso (kg)</label>
+                    <input type="number" name="peso" step="0.1" value="{{ gato.peso }}" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Idade</label>
+                    <input type="number" name="idade" value="{{ gato.idade }}" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Raça</label>
+                    <input type="text" name="raca" value="{{ gato.raca }}" required>
+                  </div>
+                  <button type="submit" class="btn btn-sm" style="grid-column: 1 / -1; margin-top: 0.5rem;">Salvar Alterações</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="7" style="text-align: center; color: var(--muted); padding: 2rem;">Nenhum gatinho registrado ainda.</td>
+            </tr>
+          {% endif %}
         </tbody>
       </table>
     </div>
