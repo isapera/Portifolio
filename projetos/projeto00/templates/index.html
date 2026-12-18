@@ -1,1 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CatCare - Acompanhamento Felino</title>
+  <style>
+    :root {
+      --primary: #db2777;
+      --primary-hover: #be185d;
+      --bg: #fdf2f8;
+      --card: #ffffff;
+      --text: #831843;
+      --muted: #9d174d;
+      --border: #fbcfe8;
+      --table-bg: #fce7f3;
+    }
+    [data-theme="dark"] {
+      --primary: #f472b6;
+      --primary-hover: #db2777;
+      --bg: #1f101a;
+      --card: #2d1524;
+      --text: #fbcfe8;
+      --muted: #f472b6;
+      --border: #501d3b;
+      --table-bg: #2d1524;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; transition: background 0.2s, color 0.2s; }
+    body { background-color: var(--bg); color: var(--text); padding: 2rem 1rem; display: flex; justify-content: center; }
+    .container { max-width: 1000px; width: 100%; display: flex; flex-direction: column; gap: 2rem; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    .header-content h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.3rem; }
+    .header-content p { color: var(--muted); }
+    .theme-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .card { background: var(--card); border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(219,39,119,0.1); border: 1px solid var(--border); }
+    .card h2 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--text); }
+    form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    input { padding: 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; outline: none; background: var(--card); color: var(--text); }
+    input:focus { border-color: var(--primary); }
+    button.btn { padding: 0.75rem 1rem; background-color: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    button.btn:hover { background-color: var(--primary-hover); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+    th, td { padding: 0.85rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background-color: var(--table-bg); color: var(--text); font-size: 0.75rem; text-transform: uppercase; }
+    .badge { display: inline-block; padding: 0.3rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .badge-success { background: #dcfce7; color: #166534; }
+    .badge-warning { background: #fef9c3; color: #854d0e; }
+    .badge-alert { background: #fee2e2; color: #991b1b; }
+    .badge-age { background: #fce7f3; color: #db2777; }
+    .actions { display: flex; gap: 0.5rem; align-items: center; }
+    .btn-sm { padding: 0.4rem 0.7rem; font-size: 0.8rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
+    .btn-edit { background: #ec4899; color: white; }
+    .btn-edit:hover { background: #db2777; }
+    .btn-delete { background: #f43f5e; color: white; }
+    .btn-delete:hover { background: #e11d48; }
+    .clickable { cursor: pointer; color: var(--primary); font-weight: bold; }
+    .clickable:hover { text-decoration: underline; }
+    .history-box { padding: 1rem; background: var(--table-bg); border-radius: 8px; margin-top: 0.5rem; }
+  </style>
+  <script>
+    function toggleEdit(id) {
+      const el = document.getElementById('edit-row-' + id);
+      el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
+    }
+    function toggleHistory(id) {
+      const el = document.getElementById('history-row-' + id);
+      el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
+    }
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <h1>🐈‍⬛ CatCare - Acompanhamento Felino</h1>
+        <p>Controle inteligente de peso e fases da idade dos gatinhos</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 Alternar Tema</button>
+    </header>
 
+    <div class="card">
+      <h2>Registrar Novo Gato</h2>
+      <form action="/adicionar" method="POST">
+        <div class="form-group">
+          <label>Nome do Gato *</label>
+          <input type="text" name="nome" placeholder="Ex: Mingau" required>
+        </div>
+        <div class="form-group">
+          <label>Peso Atual (kg) *</label>
+          <input type="number" name="peso" step="0.1" placeholder="Ex: 4.2" required>
+        </div>
+        <div class="form-group">
+          <label>Idade (anos) *</label>
+          <input type="number" name="idade" placeholder="Ex: 3" required>
+        </div>
+        <div class="form-group">
+          <label>Raça</label>
+          <input type="text" name="raca" value="SRD / Sem Raça Definida">
+        </div>
+        <button type="submit" class="btn" style="grid-column: 1 / -1;">Salvar Registro</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Tabela de Acompanhamento</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Peso</th>
+            <th>Raça</th>
+            <th>Fase da Idade</th>
+            <th>Diagnóstico de Peso</th>
+            <th>Última Atualização</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
