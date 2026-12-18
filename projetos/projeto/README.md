@@ -1,8 +1,8 @@
 # 🛒 Minhas Compras
 
-Aplicação web desenvolvidanpara auxiliar na organização do dia a dia, permitindo gerenciar o estoque da **Despensa**, planejar a **Lista de Compras** e confirmar os itens **Comprados** com acompanhamento de validade e duração estimada.
-
 > 🎓 **Projeto Acadêmico em Grupo:** Desenvolvido de forma colaborativa durante o curso da faculdade(SENAC), unindo organização prática, interface mobile e persistência de dados local no navegador.
+
+Aplicação web desenvolvidanpara auxiliar na organização do dia a dia, permitindo gerenciar o estoque da **Despensa**, planejar a **Lista de Compras** e confirmar os itens **Comprados** com acompanhamento de validade e duração estimada.
 
 ---
 
