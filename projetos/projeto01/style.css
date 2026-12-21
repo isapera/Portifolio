@@ -1,0 +1,736 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #171217;
+    background: #fffaf8;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.secao {
+    padding: 100px 0;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #b93172;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 250, 248, 0.95);
+    border-bottom: 1px solid #f1e3e6;
+    backdrop-filter: blur(10px);
+}
+
+.nav {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #171217;
+}
+
+.logo span {
+    color: #d77da7;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.menu a {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #4d454a;
+    transition: color 0.2s ease;
+}
+
+.menu a:hover {
+    color: #d77da7;
+}
+
+.nav-botao {
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: #fca2cd;
+    font-size: 0.82rem;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.nav-botao:hover {
+    transform: translateY(-2px);
+}
+
+.hero {
+    padding: 45px 0 80px;
+    background: #fffaf8;
+}
+
+.hero-caixa {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 30px;
+    background: linear-gradient(110deg, #fde7f0 0%, #fca2cd 100%);
+}
+
+.hero-texto {
+    width: 55%;
+    padding: 70px 20px 70px 70px;
+}
+
+.hero h1 {
+    max-width: 600px;
+    margin-bottom: 22px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    line-height: 1.02;
+    color: #171217;
+}
+
+.hero h1 span {
+    color: #9e5678;
+}
+
+.hero-botoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 13px 21px;
+    border: none;
+    border-radius: 9px;
+    background: #171217;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    background: #3a3036;
+}
+
+.botao-outline {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid #171217;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.botao-outline:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.hero-imagem {
+    position: relative;
+    width: 45%;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circulo-decorativo {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.novelo {
+    position: relative;
+    z-index: 2;
+    width: 310px;
+    height: 310px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 18px rgba(80, 40, 60, 0.18));
+}
+
+.flor-decorativa {
+    position: absolute;
+    z-index: 3;
+    color: #9e5678;
+    font-size: 2rem;
+}
+
+.flor-1 {
+    top: 100px;
+    right: 50px;
+    transform: rotate(20deg);
+}
+
+.flor-2 {
+    bottom: 105px;
+    left: 55px;
+    transform: rotate(-15deg);
+}
+
+.titulo-secao {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.titulo-secao h2, .vantagens h2, .sobre h2, .contato h2 {
+    max-width: 650px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    line-height: 1.1;
+    color: #171217;
+}
+
+.titulo-secao h2 span, .vantagens h2 span, .sobre h2 span, .contato h2 span {
+    color: #b93172;
+}
+
+.produtos {
+    background: #fffaf8;
+}
+
+.produtos-carrossel {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 10px 5px 25px;
+    scrollbar-width: thin;
+    scrollbar-color: #fca2cd #f8e8ef;
+}
+
+.produto-card {
+    flex: 0 0 88%;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: stretch;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: white;
+    border: 1px solid #f0e2e6;
+    box-shadow: 0 12px 35px rgba(70, 40, 55, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.produto-card:hover {
+    box-shadow: 0 18px 40px rgba(70, 40, 55, 0.12);
+}
+
+.produto-imagem {
+    flex: 1;
+    min-height: 430px;
+    overflow: hidden;
+    background: #f8d9e6;
+}
+
+.produto-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.produto-card:hover .produto-imagem img {
+    transform: scale(1.03);
+}
+
+.produto-conteudo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px;
+    background: white;
+}
+
+.produto-conteudo h3 {
+    margin-bottom: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #171217;
+}
+
+.produto-conteudo p {
+    max-width: 450px;
+    margin-bottom: 25px;
+    color: #756c71;
+    font-size: 1rem;
+}
+
+.link-card {
+    color: #9e5678;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.vantagens {
+    background: #f7eee9;
+}
+
+.vantagens-topo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+.vantagens-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.vantagem {
+    flex: 1;
+    min-height: 250px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 22px;
+    background: white;
+    border: 1px solid #eee0dc;
+    box-shadow: 0 10px 30px rgba(70, 40, 55, 0.05);
+}
+
+.vantagem-icone {
+    display: block;
+    margin-bottom: 20px;
+    color: #d77da7;
+    font-size: 2.4rem;
+}
+
+.vantagem h3 {
+    margin-bottom: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+}
+
+.vantagem p {
+    max-width: 600px;
+    color: #756c71;
+    font-size: 0.95rem;
+}
+
+.sobre {
+    background: #fffaf8;
+}
+
+.sobre-caixa {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.sobre-imagem {
+    position: relative;
+    flex: 1;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    background: #fce1ec;
+    overflow: hidden;
+}
+
+.sobre-circulo {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background: #fca2cd;
+}
+
+.sobre-imagem img {
+    position: relative;
+    z-index: 2;
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 15px rgba(70, 40, 55, 0.15));
+}
+
+.sobre-texto {
+    flex: 1;
+}
+
+.sobre-texto p {
+    max-width: 520px;
+    margin-bottom: 18px;
+    color: #756c71;
+}
+
+.contato {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    background: linear-gradient(110deg, #fde7f0 0%, #fca2cd 100%);
+}
+
+.contato-caixa {
+    display: flex;
+    align-items: flex-start;
+    gap: 70px;
+}
+
+.contato-texto {
+    flex: 1;
+    padding-top: 30px;
+}
+
+.contato-texto h2 {
+    max-width: 500px;
+}
+
+.formulario {
+    flex: 1;
+    padding: 35px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 18px 45px rgba(70, 40, 55, 0.12);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 17px;
+}
+
+.campo label {
+    margin-bottom: 6px;
+    color: #332b30;
+    font-size: 0.82rem;
+    font-weight: bold;
+}
+
+.campo input, .campo select, .campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e5d9dd;
+    border-radius: 8px;
+    background: #fffaf8;
+    color: #171217;
+    outline: none;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.botao-formulario {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.rodape {
+    padding: 35px 0;
+    background: #171217;
+    color: white;
+}
+
+.rodape-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo-footer {
+    color: white;
+}
+
+.rodape p {
+    margin-top: 8px;
+    color: #c8bec2;
+    font-size: 0.78rem;
+}
+
+.rodape-direitos {
+    text-align: right;
+}
+
+.rodape-direitos p {
+    margin-top: 0;
+}
+
+@media (max-width: 900px) {
+    .nav {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding-bottom: 5px;
+    }
+
+    .hero-caixa {
+        flex-direction: column;
+        padding-top: 40px;
+    }
+
+    .hero-texto {
+        width: 100%;
+        padding: 45px 40px 20px;
+        text-align: center;
+    }
+
+    .hero-botoes {
+        justify-content: center;
+    }
+
+    .hero-imagem {
+        width: 100%;
+        min-height: 400px;
+    }
+
+    .produto-card {
+        flex-basis: 90%;
+    }
+
+    .sobre-caixa {
+        gap: 45px;
+    }
+
+    .contato-caixa {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 650px) {
+    .secao {
+        padding: 70px 0;
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu {
+        gap: 12px 17px;
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        font-size: 0.78rem;
+    }
+
+    .nav-botao {
+        display: none;
+    }
+
+    .hero {
+        padding: 20px 0 50px;
+    }
+
+    .hero-caixa {
+        border-radius: 22px;
+    }
+
+    .hero-texto {
+        padding: 40px 25px 10px;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-botoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .botao, .botao-outline {
+        text-align: center;
+    }
+
+    .hero-imagem {
+        min-height: 330px;
+    }
+
+    .circulo-decorativo {
+        width: 250px;
+        height: 250px;
+    }
+
+    .novelo {
+        width: 230px;
+        height: 230px;
+    }
+
+    .titulo-secao, .vantagens-topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .produtos-carrossel {
+        margin-right: -5%;
+        padding-right: 5%;
+    }
+
+    .produto-card {
+        flex-direction: column;
+        flex: 0 0 90%;
+        min-height: auto;
+    }
+
+    .produto-imagem {
+        width: 100%;
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .produto-conteudo {
+        padding: 30px;
+    }
+
+    .produto-conteudo h3 {
+        font-size: 2rem;
+    }
+
+    .vantagens-grid {
+        display: flex;
+        gap: 20px;
+    }
+
+    .vantagem {
+        width: 100%;
+        height: auto;
+        min-height: 240px;
+    }
+
+    .sobre-caixa {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .sobre-imagem {
+        width: 100%;
+        min-height: 330px;
+    }
+
+    .sobre-circulo {
+        width: 250px;
+        height: 250px;
+    }
+
+    .sobre-imagem img {
+        width: 220px;
+        height: 220px;
+    }
+
+    .sobre-texto {
+        width: 100%;
+    }
+
+    .contato-caixa {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .contato-texto, .formulario {
+        width: 100%;
+    }
+
+    .formulario {
+        padding: 25px;
+    }
+
+    .rodape-conteudo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rodape-direitos {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero-imagem {
+        min-height: 290px;
+    }
+
+    .novelo {
+        width: 200px;
+        height: 200px;
+    }
+
+    .circulo-decorativo {
+        width: 220px;
+        height: 220px;
+    }
+
+    .produto-card {
+        flex-basis: 92%;
+    }
+
+    .formulario {
+        padding: 22px;
+    }
+}
